@@ -878,7 +878,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -981,7 +981,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -1094,7 +1094,8 @@
           "TruncateColumns": false,
           "Force": false,
           "Tags": {},
-          "UseQuotes": false
+          "UseQuotes": false,
+          "SubType": null
         },
         "Redshift": null,
         "PostgreSql": null,
@@ -1645,7 +1646,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -1748,7 +1749,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -1851,7 +1852,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -1986,7 +1987,8 @@
           "TruncateColumns": false,
           "Force": false,
           "Tags": {},
-          "UseQuotes": false
+          "UseQuotes": false,
+          "SubType": null
         },
         "Redshift": null,
         "PostgreSql": null,
@@ -3384,7 +3386,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -3487,7 +3489,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -3590,7 +3592,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -3693,7 +3695,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -3850,7 +3852,8 @@
           "TruncateColumns": false,
           "Force": false,
           "Tags": {},
-          "UseQuotes": false
+          "UseQuotes": false,
+          "SubType": null
         },
         "Redshift": null,
         "PostgreSql": null,
@@ -4300,7 +4303,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -4403,7 +4406,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -4506,7 +4509,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -4619,7 +4622,8 @@
           "TruncateColumns": false,
           "Force": false,
           "Tags": {},
-          "UseQuotes": false
+          "UseQuotes": false,
+          "SubType": null
         },
         "Redshift": null,
         "PostgreSql": null,
@@ -4992,7 +4996,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -5082,7 +5086,8 @@
           "TruncateColumns": false,
           "Force": false,
           "Tags": {},
-          "UseQuotes": false
+          "UseQuotes": false,
+          "SubType": null
         },
         "Redshift": null,
         "PostgreSql": null,
@@ -5917,7 +5922,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -6007,7 +6012,8 @@
           "TruncateColumns": false,
           "Force": false,
           "Tags": {},
-          "UseQuotes": false
+          "UseQuotes": false,
+          "SubType": null
         },
         "Redshift": null,
         "PostgreSql": null,
@@ -6842,7 +6848,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -6945,7 +6951,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -7058,7 +7064,8 @@
           "TruncateColumns": false,
           "Force": false,
           "Tags": {},
-          "UseQuotes": false
+          "UseQuotes": false,
+          "SubType": null
         },
         "Redshift": null,
         "PostgreSql": null,
@@ -7739,7 +7746,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -7842,7 +7849,7 @@
                 }
               }
             },
-            "Generate": false,
+            "Generate": true,
             "Comment": null,
             "SnowflakeServer": {
               "UserExpression": false,
@@ -7955,7 +7962,8 @@
           "TruncateColumns": false,
           "Force": false,
           "Tags": {},
-          "UseQuotes": false
+          "UseQuotes": false,
+          "SubType": null
         },
         "Redshift": null,
         "PostgreSql": null,
@@ -8055,12 +8063,12 @@
         "IsEnabled": false
       },
       "FkIndexTemplate": {
-        "Template": "fkIdx_${IdxName}",
+        "Template": null,
         "UsedInGlossary": true,
         "IsEnabled": false
       },
       "RelTemplate": {
-        "Template": "FK_${RelName}",
+        "Template": "FK_${TableName}_${ParentTableName}",
         "UsedInGlossary": true,
         "IsEnabled": false
       },
