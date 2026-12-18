@@ -1,0 +1,188 @@
+name: stg_CHARGE_SESSIONS
+id: e8601ebc-5a31-4585-92cb-9172fe70bc2e
+storageLocationId: a9c0e44a-df22-44a6-b5df-57f8bda52214
+templateId: 2168e0c1-186b-4952-ae36-9b93af4f4a35
+materialization: table
+isSource: false
+columns:
+  - name: SESSION_ID
+    dataType: number(12,0)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: f3ee4784-5ebd-4753-aabf-c7b4d9c244c9
+    useQuotes: false
+    isPK: true
+  - name: DRV
+    dataType: varchar(20)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: c87ebc59-18df-488a-b7b9-e4f5c1291434
+    useQuotes: false
+  - name: CHARGER_REF
+    dataType: varchar(30)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: e40eceac-dd00-4451-8d58-b553b1a8d0f5
+    useQuotes: false
+  - name: START_TS
+    dataType: timestamp_ntz(9)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: ed0fe12a-7821-44fc-8d6c-2d7a3a33cbb9
+    useQuotes: false
+  - name: END_TS
+    dataType: timestamp_ntz(9)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: 4e4398a5-5be0-463f-8ea5-4b71b9bb1ce1
+    useQuotes: false
+  - name: KWH
+    dataType: number(6,1)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: f7db53fb-c035-493e-81d2-164ad8f19344
+    useQuotes: false
+  - name: RATE_APPLIED
+    dataType: number(5,2)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: 19219592-6fcf-41bc-8d6a-240b730bdb64
+    useQuotes: false
+  - name: AMOUNT
+    dataType: number(8,2)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: ee75cc9d-4d5b-467c-b248-d2bfe217bc86
+    useQuotes: false
+  - name: PROMO_CODES
+    dataType: varchar(100)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: e1e573b7-0513-4efc-9931-903bbed82214
+    useQuotes: false
+  - name: AUTH_METHOD
+    dataType: varchar(20)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: e991f674-e0b6-490b-b65a-e0cac60d1f29
+    useQuotes: false
+  - name: INVOICE_NO
+    dataType: varchar(30)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: ed7bcbb0-3956-43c4-a726-866e9bc9ff17
+    useQuotes: false
+  - name: __LOAD_DTS
+    dataType: timestamp_ntz(9)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: 44c92749-5703-4c21-bd46-efa076dd7cab
+    useQuotes: false
+  - name: __SRC_SYS
+    dataType: varchar(20)
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    identity: false
+    id: ea6c0083-9d22-4fca-92f6-f81a33c8adb5
+    useQuotes: false
+columnSets:
+  - id: 79b413ea-6077-46f3-8717-62d688fe8629
+    itemName: PK
+    setName: PK_stg_CHARGE_SESSIONS
+    columns:
+      - columnId: f3ee4784-5ebd-4753-aabf-c7b4d9c244c9
+        position: 1
+        name: SESSION_ID
+        useQuotes: false
+nodeFormat: dynamic
+useQuotes: false
+truncateBefore: true
+preCreate:
+  value:
+    - ''
+  isValidated: false
+postCreate:
+  value:
+    - ''
+  isValidated: false
+preRun:
+  value:
+    - ''
+  isValidated: false
+postRun:
+  value:
+    - ''
+  isValidated: false
+rely_button: true
+status: ValidateRunSuccess
+color: '#FC7917'
+logic: |-
+  with CHARGE_SESSIONS as (
+      SELECT
+          SESSION_ID,
+          DRV,
+          CHARGER_REF,
+          START_TS,
+          END_TS,
+          KWH,
+          RATE_APPLIED,
+          AMOUNT,
+          PROMO_CODES,
+          AUTH_METHOD,
+          INVOICE_NO,
+          __LOAD_DTS,
+          __SRC_SYS
+      FROM {{ref('volt grid raw', 'CHARGE_SESSIONS')}}
+  )
+  ,
+  common as (
+      SELECT
+          CHARGE_SESSIONS.SESSION_ID,
+          CHARGE_SESSIONS.DRV,
+          CHARGE_SESSIONS.CHARGER_REF,
+          CHARGE_SESSIONS.START_TS,
+          CHARGE_SESSIONS.END_TS,
+          CHARGE_SESSIONS.KWH,
+          CHARGE_SESSIONS.RATE_APPLIED,
+          CHARGE_SESSIONS.AMOUNT,
+          CHARGE_SESSIONS.PROMO_CODES,
+          CHARGE_SESSIONS.AUTH_METHOD,
+          CHARGE_SESSIONS.INVOICE_NO,
+          CHARGE_SESSIONS.__LOAD_DTS,
+          CHARGE_SESSIONS.__SRC_SYS,
+          current_date() AS __load_date
+      FROM CHARGE_SESSIONS
+  )
+
+  SELECT * FROM common
+description: ''
+logicalName: stage CHARGE_SESSIONS
+references:
+  b244d459-424a-4079-8539-37cf3e2c6a43:
+    parentTableId: b973a095-cb7d-472a-abad-6276ec7481aa
+    id: b244d459-424a-4079-8539-37cf3e2c6a43
