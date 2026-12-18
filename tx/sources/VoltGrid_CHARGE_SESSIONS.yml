@@ -1,0 +1,109 @@
+sourceId: 42513f5f-6692-4d1c-aa07-1a95d57d7bdf
+name: CHARGE_SESSIONS
+locationId: 5ce2887f-b4cc-4d95-9b97-192feaf6e524
+description: ''
+columns:
+  - name: SESSION_ID
+    dataType: number(12,0)
+    id: 7326d408-e74a-445f-9b9b-fc9b4fa85e2b
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: DRV
+    dataType: varchar(20)
+    id: 54cc06de-6b0e-430e-afa7-0d8a8739fe5c
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: CHARGER_REF
+    dataType: varchar(30)
+    id: 72d81063-8328-46b9-96fb-1206b5b3cff9
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: START_TS
+    dataType: timestamp_ntz(9)
+    id: 7e1d5cb4-cfe0-4bc5-8754-36680cbb5c06
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: END_TS
+    dataType: timestamp_ntz(9)
+    id: 0dd6b305-0e91-49c5-9a6d-807d437ae129
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: KWH
+    dataType: number(6,1)
+    id: 5ffb936a-e92c-44c9-ac3e-4b615ca573ee
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: RATE_APPLIED
+    dataType: number(5,2)
+    id: d8ccd42f-bed8-446e-ac4c-bb2c436dde3d
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: AMOUNT
+    dataType: number(8,2)
+    id: aeaa09ef-72ac-4170-892b-c62657f431ca
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: PROMO_CODES
+    dataType: varchar(100)
+    id: f1a28fa6-b503-43b9-9681-a8111e8efcd7
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: AUTH_METHOD
+    dataType: varchar(20)
+    id: 0d15b0ee-b9e9-4b0b-9922-d2fb0d4f0efa
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: INVOICE_NO
+    dataType: varchar(30)
+    id: acaa9877-21cf-402a-9e8f-bcdfc26ae577
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: __LOAD_DTS
+    dataType: timestamp_ntz(9)
+    id: 89576f5e-69de-4325-b91e-6c5909b3c4a8
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: __SRC_SYS
+    dataType: varchar(20)
+    id: 7799a489-90df-429d-8fca-063e6452d1af
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
