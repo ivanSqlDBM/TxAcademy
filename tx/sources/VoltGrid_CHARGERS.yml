@@ -1,0 +1,93 @@
+sourceId: c300bff0-a610-4de3-967c-c917155ab4a0
+name: CHARGERS
+locationId: 5ce2887f-b4cc-4d95-9b97-192feaf6e524
+description: ''
+columns:
+  - name: STN_CODE
+    dataType: varchar(20)
+    id: e3497f7f-d895-4946-9b8a-e3c076580c3e
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: UNIT_NO
+    dataType: number(3,0)
+    id: a362f7d4-0611-4b0f-80f7-7cbbff135ad5
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: CONNECTOR
+    dataType: varchar(20)
+    id: 3dfa0f1a-657b-41b6-9f0f-a13974ea7534
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: MAX_KW
+    dataType: number(4,0)
+    id: 7da1d03e-d361-4cfc-8cba-cec146272bd0
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: MODEL_ID
+    dataType: varchar(10)
+    id: 1eaca38b-f746-4009-a47c-6c4d9044fec5
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: MODEL_NAME
+    dataType: varchar(60)
+    id: 28b3eb74-7551-4b77-a536-a8c7805e2ec5
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: MANUFACTURER
+    dataType: varchar(60)
+    id: 72b1b85e-2279-4f70-ad84-79b2cad30664
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: INSTALL_DATE
+    dataType: date
+    id: 59036c52-208d-420f-8e89-a0a34ae215e9
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: STATUS
+    dataType: varchar(20)
+    id: a8ad0502-24db-4416-896a-5ec78c48170d
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: __LOAD_DTS
+    dataType: timestamp_ntz(9)
+    id: f6ad881a-f6a2-45d5-8c6a-77aba9c7d12e
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: __SRC_SYS
+    dataType: varchar(20)
+    id: 40cbccea-d755-420f-9739-69efe9cbe2da
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false

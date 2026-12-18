@@ -1,0 +1,301 @@
+name: dim_CHARGERS
+color: '#8E44AD'
+isSource: false
+columns:
+  - name: __FROM_DTS
+    allowNulls: false
+    dataType: timestamp_ntz(9)
+    defaultValue: CURRENT_TIMESTAMP()
+    description: when record was loaded into the warehouse
+    useQuotes: false
+    identity: false
+    id: a96a6127-f628-4fec-b78a-c722d4b7fd41
+    isPK: true
+  - name: __TO_DTS
+    allowNulls: false
+    dataType: timestamp_ntz(9)
+    defaultValue: CURRENT_TIMESTAMP()
+    description: effective date or surrogate high date (9999-12-31)
+    useQuotes: false
+    identity: false
+    id: 82236b9a-60fd-4a4d-9cc0-95d1da6cc6ce
+  - name: STN_CODE
+    allowNulls: true
+    dataType: varchar(20)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: 2ffa4217-909d-43b0-9e38-f3ee4167762d
+  - name: UNIT_NO
+    allowNulls: true
+    dataType: number(3,0)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: f0249a7d-2e1c-4d86-bd8f-115014075cbd
+  - name: CONNECTOR
+    allowNulls: true
+    dataType: varchar(20)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: 202890cf-366d-4bb3-882c-0818774d594c
+  - name: MAX_KW
+    allowNulls: true
+    dataType: number(4,0)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: e24c8ff7-43ee-4d16-b2e9-15a36a353408
+  - name: MODEL_ID
+    allowNulls: true
+    dataType: varchar(10)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: 612de946-436a-432b-840d-4d9cd321b497
+  - name: MODEL_NAME
+    allowNulls: true
+    dataType: varchar(60)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: be0c0ce9-13f4-4910-b657-5c0690a9b993
+  - name: MANUFACTURER
+    allowNulls: true
+    dataType: varchar(60)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: aa4010ff-75e7-4d45-8bf8-6b8f0ad12a30
+  - name: INSTALL_DATE
+    allowNulls: true
+    dataType: date
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: 8606e4d1-3e04-4d65-b9b4-77c9796aa092
+  - name: STATUS
+    allowNulls: true
+    dataType: varchar(20)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: 312b1eea-d8d8-4ff1-bc00-460d7cfed4b2
+  - name: __LOAD_DTS
+    allowNulls: true
+    dataType: timestamp_ntz(9)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: 4d2d51b4-6950-4533-9f29-0d916d138e94
+    issysTimestamp: true
+  - name: __SRC_SYS
+    allowNulls: true
+    dataType: varchar(20)
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+    id: 8d7bdcba-6d0a-407f-86a1-780869769db4
+  - name: __REC_VERSION
+    allowNulls: false
+    dataType: number(1,0)
+    defaultValue: '1'
+    description: incremental change version counter for the record
+    useQuotes: false
+    identity: false
+    id: ddd24a89-56f7-4a27-a87a-73820da91a56
+  - name: __IS_LATEST
+    allowNulls: false
+    dataType: boolean
+    defaultValue: 'true'
+    description: true only on the latest effective dated record
+    useQuotes: false
+    identity: false
+    id: 055ea10e-9b92-4135-8db2-36c471fc3d31
+  - name: __CREATE_DTS
+    allowNulls: false
+    dataType: timestamp_ltz(9)
+    defaultValue: CURRENT_TIMESTAMP()
+    description: date when record was first created
+    useQuotes: false
+    identity: false
+    id: 135dcaca-9d78-4da2-9b60-ea83a8150c40
+  - name: __UPDATE_DTS
+    allowNulls: false
+    dataType: timestamp_ltz(9)
+    defaultValue: CURRENT_TIMESTAMP()
+    description: date when record was last updated
+    useQuotes: false
+    identity: false
+    id: 572de2e6-f2c9-48d2-aeae-e0fe253ae430
+  - name: __T2DIFF_HASH
+    allowNulls: false
+    dataType: binary(20)
+    defaultValue: ''
+    description: hash of all columns used for quick compare
+    useQuotes: false
+    identity: false
+    id: f177a973-7643-448d-a04b-9e865021ae10
+  - name: __T1DIFF_HASH
+    allowNulls: false
+    dataType: binary(20)
+    defaultValue: ''
+    description: hash of all columns used for quick compare
+    useQuotes: false
+    identity: false
+    id: 1b357fd7-8ce4-4c9d-a154-1fd98d15ba05
+logic: |-
+  with CHARGERS as (
+      SELECT
+          STN_CODE,
+          UNIT_NO,
+          CONNECTOR,
+          MAX_KW,
+          MODEL_ID,
+          MODEL_NAME,
+          MANUFACTURER,
+          INSTALL_DATE,
+          STATUS,
+          __LOAD_DTS,
+          __SRC_SYS
+      FROM {{ref('VoltGrid', 'CHARGERS')}}
+      WHERE TRUE
+      AND {% for colSet in columnSets -%}
+                   {%- if colSet.itemName == 'sysTimestamp' -%}
+                     {%- if colSet.columns[0].name | length > 0 -%}   {{ wrapColInQuotes(colSet.columns[0]) }} {{' '-}}
+                     {%- else -%} 'Please designate the system timestamp field in the ''System timestamp column'' column set'
+                     {%- endif -%}
+                   {%- endif -%}
+                 {%- endfor -%}
+      = (SELECT MAX( {%- for colSet in columnSets -%}
+                   {%- if colSet.itemName == 'sysTimestamp' -%}
+                     {%- if colSet.columns[0].name | length > 0 -%}   {{ wrapColInQuotes(colSet.columns[0]) }}
+                     {%- else -%} 'Please designate the system timestamp field in the ''System timestamp column'' column set'
+                     {%- endif -%}
+                   {%- endif -%}
+                 {%- endfor -%}) FROM {{ref('VoltGrid', 'CHARGERS')}})
+
+  )
+  ,
+  common as (
+      SELECT
+          {% for colSet in columnSets -%}
+            {%- if colSet.itemName == 'sysTimestamp' -%}
+              {%- if colSet.columns[0].name | length > 0 -%}   {{ wrapColInQuotes(colSet.columns[0]) }} {{' '-}}
+              {%- else -%} 'Please designate the system timestamp field in the ''System timestamp column'' column set'
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+   AS __FROM_DTS,
+          '9999-12-31'::TIMESTAMP_NTZ AS __TO_DTS,
+          CHARGERS.STN_CODE,
+          CHARGERS.UNIT_NO,
+          CHARGERS.CONNECTOR,
+          CHARGERS.MAX_KW,
+          CHARGERS.MODEL_ID,
+          CHARGERS.MODEL_NAME,
+          CHARGERS.MANUFACTURER,
+          CHARGERS.INSTALL_DATE,
+          CHARGERS.STATUS,
+          CHARGERS.__LOAD_DTS,
+          CHARGERS.__SRC_SYS,
+          1 AS __REC_VERSION,
+          true AS __IS_LATEST,
+          CURRENT_TIMESTAMP() AS __CREATE_DTS,
+          CURRENT_TIMESTAMP() AS __UPDATE_DTS,
+          SHA1_BINARY( {%- for col in columns if  ( not ( col.name == '__REC_VERSION' or
+                                         col.name == '__IS_LATEST' or
+                                         col.name == '__FROM_DTS' or
+                                         col.name == '__TO_DTS' or
+                                         col.name == '__CREATE_DTS' or
+                                         col.name == '__UPDATE_DTS' or
+                                         col.name == '__T2DIFF_HASH' or
+                                         col.name == '__T1DIFF_HASH' or
+                                         col.issysTimestamp )
+                                         and (
+                                         col.isDELTA or
+                                         isAllDelta
+                                         )
+                                         ) %}
+              NVL(UPPER(TRIM({{wrapColInQuotes(col)}}::VARCHAR)),'^^') {%- if not loop.last %} || '|' || {% endif %}
+            {%- endfor %}
+                  )::BINARY(20) AS __T2DIFF_HASH,
+          SHA1_BINARY({% if isAllDelta -%} '*null*'{% else %}
+              {%- for col in columns if not ( col.name == '__REC_VERSION' or
+                                            col.name == '__IS_LATEST' or
+                                            col.name == '__FROM_DTS' or
+                                            col.name == '__TO_DTS' or
+                                            col.name == '__CREATE_DTS' or
+                                            col.name == '__UPDATE_DTS' or
+                                            col.name == '__T2DIFF_HASH' or
+                                            col.name == '__T1DIFF_HASH' or
+                                            col.isDELTA or
+                                            col.issysTimestamp  ) %}
+               NVL(UPPER(TRIM({{wrapColInQuotes(col)}}::VARCHAR)),'^^') {%- if not loop.last %} || '|' || {% endif %}
+                {%- endfor -%}
+            {% endif -%}
+            )::BINARY(20) AS __T1DIFF_HASH
+      FROM CHARGERS
+  )
+
+  SELECT * FROM common
+description: ''
+logicalName: CHARGERS dimension
+columnSets:
+  - itemName: PK
+    setName: PK_dim_CHARGERS
+    columns:
+      - columnId: a96a6127-f628-4fec-b78a-c722d4b7fd41
+        position: 1
+        name: __FROM_DTS
+        useQuotes: false
+    id: 12252179-7584-4910-945a-a26191d30495
+  - itemName: sysTimestamp
+    setName: sysTimestamp_dim_CHARGERS
+    columns:
+      - columnId: 4d2d51b4-6950-4533-9f29-0d916d138e94
+        position: 1
+        name: __LOAD_DTS
+        useQuotes: false
+    id: 3e8361b1-ba87-4afc-b653-2b3812967056
+useQuotes: false
+templateId: 7c988c83-361c-42f7-a54a-158e98d0e635
+materialization: table
+storageLocationId: a9c0e44a-df22-44a6-b5df-57f8bda52214
+preCreate:
+  value:
+    - ''
+  isValidated: true
+postCreate:
+  value:
+    - ''
+  isValidated: true
+preRun:
+  value:
+    - ''
+  isValidated: true
+postRun:
+  value:
+    - ''
+  isValidated: true
+isAllDelta: true
+rely_button: true
+id: 7e3bb024-22a0-452b-905a-94ffba29598f
+nodeFormat: dynamic
+instructions: BK, PK, and Timestamp columns are required.
+references:
+  d137c5b0-e867-4e67-a5c2-dff71a257b3f:
+    parentTableId: c300bff0-a610-4de3-967c-c917155ab4a0
+    id: d137c5b0-e867-4e67-a5c2-dff71a257b3f

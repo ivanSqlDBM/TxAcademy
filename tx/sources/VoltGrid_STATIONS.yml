@@ -1,0 +1,117 @@
+sourceId: de113f1a-7661-4280-aa7d-30bc76bedac1
+name: STATIONS
+locationId: 5ce2887f-b4cc-4d95-9b97-192feaf6e524
+description: ''
+columns:
+  - name: STATION_ID
+    dataType: varchar(20)
+    id: d0a72f47-52e0-4c5a-a8c6-00ff9a9abcb5
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: STATION_NM
+    dataType: varchar(100)
+    id: b030690a-e3bd-46b3-b56c-b4e114c58410
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: ADDR
+    dataType: varchar(200)
+    id: e703e27f-0d1f-4b0e-84f8-86fca3d2fe5d
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: CITY
+    dataType: varchar(60)
+    id: 8e8c65e8-fe09-4658-bbe6-ed057cf420c9
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: REGION_CD
+    dataType: varchar(5)
+    id: 3dbb8694-4497-4cd1-b193-bfa658dd517d
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: REGION_NAME
+    dataType: varchar(60)
+    id: 5e699020-41a4-450d-aa3f-bee30f864178
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: OPERATOR_ID
+    dataType: number(6,0)
+    id: 36011339-96bd-443e-9d48-66a1a22691fc
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: OPERATOR_NAME
+    dataType: varchar(100)
+    id: 7690f543-886e-4e1e-a6ee-4176ec971550
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: OPERATOR_COUNTRY
+    dataType: varchar(2)
+    id: 8385a82b-4de3-45e3-a7e4-238f494fd64b
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: OPENED_DT
+    dataType: date
+    id: 323ef7d0-5dbd-4a88-a3ee-8738c644b331
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: LAT
+    dataType: number(9,6)
+    id: 5debaa56-cb27-49ff-b81d-282fe18d6909
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: LON
+    dataType: number(9,6)
+    id: cccd3e91-6151-4c28-aa0f-dea9eb6ba5e5
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: __LOAD_DTS
+    dataType: timestamp_ntz(9)
+    id: 07c346da-e230-45ee-9cc6-723408731fcf
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
+  - name: __SRC_SYS
+    dataType: varchar(20)
+    id: d76fb50d-7bec-4a1e-b7f9-50ed82dd6ffe
+    allowNulls: true
+    defaultValue: ''
+    description: ''
+    useQuotes: false
+    identity: false
